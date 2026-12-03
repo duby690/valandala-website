@@ -12,11 +12,11 @@ uvicorn server:app --host 0.0.0.0 --port 8001
 
 Open `http://localhost:8001/`. FastAPI serves the presentation, artwork and `/api/waitlist` together, so a frontend build is not required for this static launch page. Existing `/api/status` routes remain available.
 
-## Existing React frontend
+## Landing page
 
-The React entry still redirects to `/valandala-landing.html`. `frontend/package.json` proxies development `/api` requests to `http://127.0.0.1:8001`. In production, route `/api` to the website backend through your reverse proxy. If frontend and API use different hosts, set the `api-base-url` meta tag in the landing HTML to the backend origin (without `/api`) and include the frontend origin in backend `CORS_ORIGINS`.
+Edit `frontend/public/index.html` to update the landing page. FastAPI serves it at `/` and redirects the old `/valandala-landing.html` URL to the homepage. Coolify builds the root Dockerfile and serves the page, assets, and waitlist API from one container on port 8001.
 
-`frontend/public/valandala-landing.html` is the served frontend copy; `valandala-landing.html` is the identical standalone copy. Their `assets/` directories contain the same four source assets copied from the Valandala app. Keep both copies synchronized when editing. `vindetz-landing.html` remains untouched as a legacy file.
+The optional frontend development server proxies `/api` to `http://127.0.0.1:8001`. If a separate host serves the page and API, set the `api-base-url` meta tag to the API's origin and allow the page's origin in `CORS_ORIGINS`.
 
 ## Waitlist
 

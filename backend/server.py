@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter, HTTPException
+from fastapi import FastAPI, APIRouter, HTTPException, Request
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -10,7 +10,7 @@ from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict, EmailStr, StrictBool, field_validator
 from typing import List
 from pymongo.errors import DuplicateKeyError, PyMongoError
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 import uuid
 from datetime import datetime, timezone
@@ -129,15 +129,22 @@ async def join_waitlist(signup: WaitlistSignup):
     return {"success": True, "message": WAITLIST_MESSAGE}
 
 
-# Serve the presentation directly too, so its form and API share an origin.
+# Serve the landing page and waitlist API on the same origin.
 PUBLIC_DIR = ROOT_DIR.parent / "frontend" / "public"
 app.mount("/assets", StaticFiles(directory=PUBLIC_DIR / "assets"), name="presentation-assets")
 
 
-@app.get("/", include_in_schema=False)
-@app.get("/valandala-landing.html", include_in_schema=False)
+@app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
 async def presentation_page():
-    return FileResponse(PUBLIC_DIR / "valandala-landing.html")
+    return FileResponse(PUBLIC_DIR / "index.html")
+
+
+@app.api_route("/valandala-landing.html", methods=["GET", "HEAD"], include_in_schema=False)
+@app.api_route("/index.html", methods=["GET", "HEAD"], include_in_schema=False)
+async def redirect_landing_page(request: Request):
+    query = request.url.query
+    destination = f"/?{query}" if query else "/"
+    return RedirectResponse(destination, status_code=308)
 
 
 # Include the router in the main app

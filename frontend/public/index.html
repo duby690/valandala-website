@@ -1,113 +1,73 @@
 <!doctype html>
-<html lang="ro">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#FFF8F3" />
-        <meta name="description" content="Valandala — vinde și cumpără pe gustul tău. Înscrie-te și află când lansăm." />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600&display=swap" rel="stylesheet" />
-        <!--
-        manifest.json provides metadata used when your web app is installed on a
-        user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-        -->
-        <!--
-        Notice the use of %PUBLIC_URL% in the tags above.
-        It will be replaced with the URL of the `public` folder during the build.
-        Only files inside the `public` folder can be referenced from the HTML.
+<html lang="ro" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valandala — Dă mai departe ce nu mai porți. În curând.</title>
+<meta name="description" content="Vinde haine, încălțăminte și lucruri care stau degeaba prin casă. Descoperă ce-ți face cu ochiul. Valandala se lansează în curând în România.">
+<meta name="theme-color" content="#FFF8F3"><meta name="api-base-url" content="">
+<meta property="og:title" content="Valandala — Dă mai departe ce nu mai porți."><meta property="og:description" content="Dă mai departe ce nu mai porți și descoperă ce-ți face cu ochiul. Valandala se lansează în curând în România.">
+<link rel="canonical" href="https://valandala.ro/">
+<link rel="icon" href="assets/valandala-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem('valandala-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
+<style>
+:root{--bg:#fff8f3;--surface:#fff;--ink:#211d25;--muted:#756d76;--line:#eedfd7;--orange:#ff7a30;--mango:#ffa62b;--pink:#e84d8a;--purple:#9271d4;--hero:linear-gradient(125deg,#fff1de 0%,#f9e5df 50%,#efe7f7 100%);--shadow:0 24px 70px #53352312;--black:#17151c;--input:#fffaf6;color-scheme:light}
+[data-theme=dark]{--bg:#17151c;--surface:#242029;--ink:#fff9f3;--muted:#bcb0be;--line:#423745;--hero:linear-gradient(125deg,#30251f,#292032,#1d2131);--shadow:0 24px 70px #0003;--input:#1b1820;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}h1,h2,h3,p{margin:0}h1,h2,h3,.brand{font-family:Manrope,sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}button,a,input{ -webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:wait;opacity:.65}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:5px}img{display:block;max-width:100%;height:auto}.wrap{width:min(1160px,calc(100% - 64px));margin-inline:auto}.eyebrow{font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}.orange{color:var(--orange)}.btn{display:inline-flex;justify-content:center;align-items:center;gap:18px;background:var(--mango);color:var(--black);border:1px solid #e99a28;padding:17px 22px;border-radius:16px;font-weight:600;font-size:16px;min-height:54px;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px #17151c22}.btn .arrow{color:var(--black);font-size:21px;line-height:1}.skip{position:absolute;top:-100px;left:16px;background:var(--surface);z-index:20;padding:14px}.skip:focus{top:12px}
+header{position:relative;z-index:5}.nav{height:100px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-size:26px;letter-spacing:-1.3px;font-weight:800;display:inline-flex;align-items:center;gap:5px}.brand-dot{width:8px;height:8px;border-radius:50%;background:var(--orange);align-self:flex-end;margin-bottom:7px}.nav-links{display:flex;align-items:center;gap:30px;font-size:15px;font-weight:600}.nav-links>a:not(.btn):hover{color:var(--orange)}.nav-cta{padding:11px 17px;min-height:44px;font-size:14px;border-radius:13px}.theme-toggle{border:1px solid var(--line);background:var(--surface);color:var(--ink);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:18px}.nav-actions{display:flex;gap:12px;align-items:center}.launch-tag{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:30px;padding:8px 12px;background:var(--surface);font-size:12px;letter-spacing:1.3px;font-weight:700;text-transform:uppercase}.launch-tag:before{content:'';width:6px;height:6px;background:var(--orange);border-radius:50%}
+.hero{padding:45px 0 65px;display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:48px}.hero h1{font-size:clamp(48px,5.6vw,76px);font-weight:700;letter-spacing:-4px;line-height:1.08;margin:25px 0 24px}.hero h1 em{font-style:normal;color:var(--orange)}.hero .lead{font-size:17px;line-height:1.8;color:var(--muted);max-width:440px}.hero-actions{display:flex;align-items:center;gap:24px;margin-top:30px;flex-wrap:wrap}.text-link{font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px}.hero-note{font-size:13px;color:var(--muted);margin-top:18px}.hero-visual{height:560px;position:relative;display:grid;place-items:center}.halo{position:absolute;width:490px;height:490px;max-width:115%;border-radius:50%;background:var(--hero)}.halo:after{content:'';position:absolute;inset:24px;border:1px solid #fff9;border-radius:50%}.phone{width:259px;position:relative;transform:rotate(-7deg);background:var(--surface);border:7px solid #211d25;border-radius:39px;box-shadow:20px 26px 60px #42273822;padding:16px 12px 20px}.phone-top{display:flex;justify-content:space-between;font-size:11px;font-weight:700;margin-bottom:15px;padding-inline:5px}.island{background:#211d25;width:68px;height:17px;border-radius:20px;margin-top:-6px}.phone-brand{font-weight:800;font-size:16px;letter-spacing:-.7px;margin:0 3px 14px}.phone-welcome{background:var(--hero);padding:13px;border-radius:17px;margin-bottom:12px}.phone-welcome small{display:block;font-size:10px;color:var(--muted);margin-bottom:6px;letter-spacing:1px}.phone-welcome strong{font-size:17px;letter-spacing:-.5px;line-height:1.2}.mini-categories{display:flex;gap:5px;margin-bottom:12px;font-size:10px}.mini-categories span{padding:6px 8px;border-radius:8px;background:var(--input)}.mini-categories span:first-child{background:#ff7a3020;color:var(--orange)}.product-art{aspect-ratio:1.15;background:var(--hero);border-radius:17px;display:grid;place-items:center;padding:12px}.product-art img{width:100%;filter:drop-shadow(0 15px 8px #4e301e15)}.mini-product{padding:11px 3px 4px;font-size:12px;line-height:1.7}.mini-product strong{font-size:17px;color:var(--orange)}.mini-bottom{display:flex;justify-content:space-around;margin-top:13px;padding-top:13px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.mini-bottom b{color:var(--orange)}.floating-note{position:absolute;background:var(--surface);border:1px solid var(--line);padding:14px 17px;border-radius:18px;box-shadow:var(--shadow);font-size:13px;line-height:1.5;z-index:2}.floating-note strong{font-size:15px;font-weight:700;display:block}.note-top{top:55px;right:-5px;transform:rotate(7deg)}.note-top strong{color:var(--orange)}.note-bottom{bottom:65px;left:-15px;transform:rotate(4deg);display:flex;align-items:center;gap:10px}.note-bottom img{width:49px;height:49px;object-fit:contain}.hero-dala{position:absolute;width:190px;right:-10px;bottom:22px;filter:drop-shadow(0 16px 12px #60321a17)}.preview-caption{position:absolute;bottom:-3px;font-size:11px;color:var(--muted);letter-spacing:.5px}.category-strip{display:flex;align-items:center;justify-content:center;gap:28px;padding:23px 0;border-block:1px solid var(--line);font-size:14px;color:var(--muted);flex-wrap:wrap}.category-strip i{width:4px;height:4px;border-radius:50%;background:var(--orange)}
+section{padding:85px 0}.section-heading{display:flex;justify-content:space-between;gap:36px;align-items:end;margin-bottom:32px}.section-heading h2{font-size:clamp(32px,4vw,45px);font-weight:700;letter-spacing:-1.8px;line-height:1.18;margin-top:12px}.section-heading p{font-size:16px;color:var(--muted);max-width:280px;line-height:1.8}.features{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}.feature{position:relative;border-radius:28px;padding:30px;background:var(--surface);border:1px solid var(--line);overflow:hidden}.feature h3{font-size:25px;letter-spacing:-.9px;margin:15px 0 10px;line-height:1.25}.feature p{font-size:15px;line-height:1.8;color:var(--muted);max-width:280px}.feature-dala{grid-row:span 2;background:var(--hero);min-height:470px}.feature-dala h3{font-size:34px;max-width:300px}.feature-dala img{position:absolute;width:300px;right:-12px;bottom:-15px;transform:rotate(-5deg)}.feature-dala p{max-width:240px;position:relative;z-index:1}.feature .number{font-size:12px;letter-spacing:2px;color:var(--muted);font-weight:700}.feature-elite{min-height:225px}.feature-elite img{position:absolute;width:125px;right:4px;top:51px;transform:rotate(9deg)}.feature-discover{min-height:225px}.tiny-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:17px}.tiny-tags span{border:1px solid var(--line);border-radius:9px;padding:6px 9px;font-size:11px;letter-spacing:.3px}.steps{padding-top:0}.step-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}.step{padding-top:22px;border-top:1px solid var(--line)}.step>span{font-family:Manrope,sans-serif;font-size:35px;color:var(--orange);letter-spacing:-1.5px}.step h3{font-size:19px;letter-spacing:-.6px;margin:18px 0 10px}.step p{font-size:15px;line-height:1.9;color:var(--muted)}
+.signup-section{padding-top:10px}.signup-panel{border-radius:32px;background:var(--hero);padding:55px;display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:start}.signup-copy h2{font-size:43px;letter-spacing:-1.8px;line-height:1.15;margin:17px 0}.signup-copy p{font-size:16px;line-height:1.8;color:var(--muted)}.signup-copy .launch-tag{background:transparent}.signup-form{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:27px;box-shadow:var(--shadow)}.signup-form>label{display:block;font-size:14px;font-weight:600;margin:0 0 8px}.signup-form>input{width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--input);color:var(--ink);margin-bottom:18px;outline-offset:2px}.signup-form>input::placeholder{color:var(--muted);opacity:.8}.optional{color:var(--muted);font-weight:400}.consent{display:flex;align-items:flex-start;gap:9px;font-size:13px;line-height:1.7;color:var(--muted);margin-bottom:20px}.consent input{accent-color:var(--orange);width:16px;height:16px;flex-shrink:0;margin-top:2px}.signup-form .btn{width:100%}.form-status{font-size:14px;line-height:1.7;margin-top:12px}.form-status:empty{display:none}.form-status.error{color:#c33749}.form-status.success{color:var(--ink)}.form-note{font-size:12px;text-align:center;color:var(--muted);margin-top:14px;line-height:1.7}.honeypot{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}details.privacy{font-size:13px;line-height:1.8;color:var(--muted);margin-top:13px}summary{cursor:pointer;font-size:12px}details p{margin-top:8px}.signup-caption{font-size:13px!important;margin-top:25px;display:flex;align-items:center;gap:10px}.signup-caption:before{content:'';width:23px;height:1px;background:var(--orange)}
+.faq{padding-top:0;padding-bottom:65px;display:grid;grid-template-columns:.75fr 1.25fr;gap:60px}.faq h2{font-size:32px;letter-spacing:-1px;margin-top:12px}.faq-list details{border-bottom:1px solid var(--line);padding:21px 0}.faq-list details:first-child{padding-top:0}.faq-list summary{font-size:16px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:20px}.faq-list summary:after{content:'+';color:var(--orange);font-size:20px}.faq-list details[open] summary:after{content:'−'}.faq-list p{font-size:15px;line-height:1.9;color:var(--muted);max-width:510px}footer{border-top:1px solid var(--line);padding:30px 0}.footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.footer-row .brand{font-size:22px}.footer-note{font-size:12px;color:var(--muted)}.stores{display:flex;gap:8px;font-size:12px;color:var(--muted)}.stores span{padding:8px 12px;border:1px solid var(--line);border-radius:10px}.copyright{margin-top:20px;font-size:12px;color:var(--muted)}
+@media(min-width:800px) and (prefers-reduced-motion:no-preference){.phone{animation:float-phone 7s ease-in-out infinite}.hero-dala{animation:float-dala 6s ease-in-out infinite}@keyframes float-phone{50%{transform:translateY(-9px) rotate(-5deg)}}@keyframes float-dala{50%{transform:translateY(-12px) rotate(4deg)}}}
+@media(max-width:1000px){.hero{gap:15px}.hero-visual{height:520px}.halo{width:400px;height:400px}.hero h1{font-size:60px}.note-top{right:0;font-size:11px;padding:11px}.note-bottom{left:0}.hero-dala{width:150px;right:-8px}.signup-panel{padding:35px;gap:30px}.signup-copy h2{font-size:36px}.feature-dala img{width:260px}.nav-links{gap:20px}}
+@media(max-width:760px){.wrap{width:calc(100% - 36px)}.nav{height:80px;gap:12px}.brand{font-size:23px}.nav-links{display:none}.nav-cta{font-size:13px;padding:10px 12px}.nav-actions{gap:8px}.theme-toggle{width:38px;height:38px}.hero{padding:28px 0 35px;grid-template-columns:1fr;gap:10px}.hero h1{font-size:clamp(47px,10vw,68px);letter-spacing:-2.8px;margin:20px 0}.hero .lead{font-size:15px;max-width:440px}.hero-actions{gap:20px;margin-top:24px}.hero-note{font-size:12px}.hero-visual{height:510px;width:min(460px,100%);justify-self:center}.halo{width:360px;height:360px}.phone{width:236px}.hero-dala{width:155px;right:4px;bottom:20px}.note-top{right:0;top:48px}.note-bottom{bottom:60px;left:0}.category-strip{gap:14px;font-size:12px;padding:18px 0}.category-strip i{display:none}section{padding:55px 0}.section-heading{display:block;margin-bottom:24px}.section-heading p{margin-top:16px;max-width:420px}.section-heading h2{font-size:35px}.features{grid-template-columns:1fr}.feature{padding:25px}.feature-dala{min-height:390px;grid-row:auto}.feature-dala h3{font-size:30px}.feature-dala img{width:245px;right:-7px;bottom:-20px}.feature-dala p{max-width:210px}.feature-elite{min-height:205px}.feature-elite img{width:120px}.feature-discover{min-height:195px}.step-grid{grid-template-columns:1fr;gap:25px}.step{display:grid;grid-template-columns:45px 1fr;gap:0 15px}.step>span{grid-row:span 2}.step h3{margin:3px 0 8px}.steps{padding-top:0}.signup-panel{grid-template-columns:1fr;padding:25px;gap:25px;border-radius:26px}.signup-copy h2{font-size:35px;max-width:350px}.signup-form{padding:21px}.signup-caption{margin-top:16px}.faq{grid-template-columns:1fr;gap:28px}.footer-row{align-items:flex-start}.stores{flex-wrap:wrap}.copyright{line-height:1.7}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 
-        Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-        work correctly both with client-side routing and a non-root public URL.
-        Learn how to configure a non-root public URL by running `npm run build`.
-        -->
-        <title>Valandala — În curând</title>
-        <script>window.addEventListener("error",function(e){if(e.error instanceof DOMException&&e.error.name==="DataCloneError"&&e.message&&e.message.includes("PerformanceServerTiming")){e.stopImmediatePropagation();e.preventDefault()}},true);</script>
-        <script src="https://assets.emergent.sh/scripts/emergent-main.js"></script>
-    </head>
-    <body>
-        <noscript>You need to enable JavaScript to run this app.</noscript>
-        <div id="root"></div>
-        <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
-
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
-
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
-        <script>
-            !(function (t, e) {
-                var o, n, p, r;
-                e.__SV ||
-                    ((window.posthog = e),
-                    (e._i = []),
-                    (e.init = function (i, s, a) {
-                        function g(t, e) {
-                            var o = e.split(".");
-                            2 == o.length && ((t = t[o[0]]), (e = o[1])),
-                                (t[e] = function () {
-                                    t.push(
-                                        [e].concat(
-                                            Array.prototype.slice.call(
-                                                arguments,
-                                                0,
-                                            ),
-                                        ),
-                                    );
-                                });
-                        }
-                        ((p = t.createElement("script")).type =
-                            "text/javascript"),
-                            (p.crossOrigin = "anonymous"),
-                            (p.async = !0),
-                            (p.src =
-                                s.api_host.replace(
-                                    ".i.posthog.com",
-                                    "-assets.i.posthog.com",
-                                ) + "/static/array.js"),
-                            (r =
-                                t.getElementsByTagName(
-                                    "script",
-                                )[0]).parentNode.insertBefore(p, r);
-                        var u = e;
-                        for (
-                            void 0 !== a ? (u = e[a] = []) : (a = "posthog"),
-                                u.people = u.people || [],
-                                u.toString = function (t) {
-                                    var e = "posthog";
-                                    return (
-                                        "posthog" !== a && (e += "." + a),
-                                        t || (e += " (stub)"),
-                                        e
-                                    );
-                                },
-                                u.people.toString = function () {
-                                    return u.toString(1) + ".people (stub)";
-                                },
-                                o =
-                                    "init me ws ys ps bs capture je Di ks register register_once register_for_session unregister unregister_for_session Ps getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty Es $s createPersonProfile Is opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing Ss debug xs getPageViewId captureTraceFeedback captureTraceMetric".split(
-                                        " ",
-                                    ),
-                                n = 0;
-                            n < o.length;
-                            n++
-                        )
-                            g(u, o[n]);
-                        e._i.push([i, s, a]);
-                    }),
-                    (e.__SV = 1));
-            })(document, window.posthog || []);
-            posthog.init("phc_DbsPb39SRc8z3EiQ6Dhj6ikv4H4rTKcht9d4sZSesceP", {
-                api_host: "https://ap.emergent.sh",
-                person_profiles: "identified_only", // or 'always' to create profiles for anonymous users as well,
-                session_recording: {
-                    recordCrossOriginIframes: true,
-                    capturePerformance: false,
-                },
-            });
-        </script>
-    </body>
-</html>
+.stores>span{display:inline-flex;align-items:center;gap:9px;line-height:1.4}.store-icon{width:22px;height:24px;flex-shrink:0}.hero-note,.preview-caption{line-height:1.6}.floating-note{max-width:280px}.mini-categories{flex-wrap:wrap}
+.brand-symbol{display:block;width:48px;height:48px;flex-shrink:0}.brand-symbol img{width:100%;height:100%;object-fit:contain}.brand-logo-dark{display:none}[data-theme=dark] .brand-logo-light{display:none}[data-theme=dark] .brand-logo-dark{display:block}
+</style>
+</head>
+<body>
+<a class="skip" href="#continut">Mergi la conținut</a>
+<header><div class="wrap nav"><a class="brand" href="#" aria-label="Valandala, începutul paginii"><span class="brand-symbol" aria-hidden="true"><img class="brand-logo-light" src="assets/valandala-logo-light.png" alt="" width="48" height="48"><img class="brand-logo-dark" src="assets/valandala-logo-dark.png" alt="" width="48" height="48"></span>Valandala</a><nav class="nav-links" aria-label="Navigare principală"><a href="#descopera">De ce Valandala?</a><a href="#cum-functioneaza">Cum funcționează</a></nav><div class="nav-actions"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Activează tema întunecată">◐</button><a class="btn nav-cta" href="#inscriere">Anunță-mă la lansare <span class="arrow" aria-hidden="true">↗</span></a></div></div></header>
+<main id="continut">
+<div class="wrap hero"><div class="hero-copy"><span class="launch-tag">În curând, în România</span><h1>Nu le mai porți?<br><em>Dă-le mai departe.</em></h1><p class="lead">Pe Valandala vinzi haine, încălțăminte și lucruri care stau degeaba prin casă. Iar dacă ai intrat doar să te uiți, poate dai peste ceva ce-ți face cu ochiul.</p><div class="hero-actions"><a class="btn" href="#inscriere">Anunță-mă la lansare <span class="arrow" aria-hidden="true">↗</span></a><a class="text-link" href="#descopera">Aruncă o privire <span class="orange" aria-hidden="true">↓</span></a></div><p class="hero-note">Îți confirmăm înscrierea pe e-mail.</p></div>
+<div class="hero-visual" aria-label="Ilustrație de prezentare a aplicației Valandala"><div class="halo"></div><div class="floating-note note-top"><strong>Nu mai porți geaca asta?</strong>Fă-i câteva poze și pune-o la vânzare.</div><div class="phone" aria-hidden="true"><div class="phone-top"><span>9:41</span><span class="island"></span><span>● ▰</span></div><div class="phone-brand">Valandala<span class="orange">.</span></div><div class="phone-welcome"><small>INSPIRAȚIA DE AZI</small><strong>Ce mai găsești<br>pe Valandala?</strong></div><div class="mini-categories"><span>Toate</span><span>Haine</span><span>Încălțăminte</span></div><div class="product-art"><img src="assets/elite-shoe.png" width="560" height="280" alt="" fetchpriority="high"></div><div class="mini-product">Încălțăminte<br><strong>Vezi ce ți se potrivește.</strong></div><div class="mini-bottom"><b>Acasă</b><span>Caută</span><span>Vinde</span><span>Profil</span></div></div><div class="floating-note note-bottom"><div><strong>Statut Elite</strong>Până la 5 licitații gratuite pe zi.</div></div><img class="hero-dala" src="assets/dala-photo-assistant.png" width="1254" height="1254" alt="Dala ține un aparat foto."><span class="preview-caption">O primă privire în aplicație</span></div></div>
+<div class="wrap category-strip" aria-label="Categorii de descoperit"><span>Haine</span><i></i><span>Încălțăminte</span><i></i><span>Casă și grădină</span><i></i><span>Și multe altele</span></div>
+<section id="descopera" class="wrap"><div class="section-heading"><div><p class="eyebrow">Ce poți face în aplicație</p><h2>Vinzi fără bătăi de cap.<br>Cauți cum ai povesti.</h2></div><p>Dala te ajută să pregătești un anunț din câteva poze sau să găsești ce cauți, cu vorbele tale.</p></div><div class="features"><article class="feature feature-dala"><span class="number">01 / DALA FOTO</span><h3>Faci o poză.<br>Dala pregătește anunțul.</h3><p>Dala îți propune titlul, descrierea și detaliile produsului din poze. Tu verifici, schimbi ce e nevoie și publici când e gata.</p><img src="assets/dala-photo-assistant.png" width="1254" height="1254" alt="Dala pregătește detaliile produselor din fotografii" loading="lazy"></article><article class="feature feature-elite"><span class="number">02 / STATUT ELITE</span><h3>Ce câștigi<br>cu Elite?</h3><p>Cu Elite poți porni până la 5 licitații gratuite pe zi. În aplicație vezi cum obții statutul și ce alte beneficii ai.</p></article><article class="feature feature-discover"><span class="number">03 / CĂUTARE CU DALA</span><h3>Caută așa cum vorbești.</h3><p>Scrie-i Dalei „geacă de blugi sub 300 de lei” și vezi ce găsește. Vrei să restrângi căutarea? Alege mărimea, culoarea sau prețul.</p><div class="tiny-tags" aria-hidden="true"><span>Mărimea M</span><span>Sub 300 lei</span><span>Albastru</span></div></article></div></section>
+<section id="cum-functioneaza" class="wrap steps"><div class="section-heading"><div><p class="eyebrow">Cum vei vinde pe Valandala</p><h2>Primul anunț,<br>în trei pași.</h2></div></div><div class="step-grid"><article class="step"><span>01</span><h3>Alege ce dai mai departe.</h3><p>Poate ai haine care nu-ți mai vin sau obiecte care adună praf. Alege unul și uită-te atent în ce stare e.</p></article><article class="step"><span>02</span><h3>Fă-i câteva poze.</h3><p>Fotografiază-l din mai multe unghiuri și spune dacă are vreun defect. Poți scrie anunțul tu sau îi poți cere Dalei să te ajute.</p></article><article class="step"><span>03</span><h3>Pune-l la vânzare.</h3><p>Stabilești prețul și publici. Cei interesați îți scriu în chat cu întrebări sau oferte.</p></article></div></section>
+<section id="inscriere" class="wrap signup-section"><div class="signup-panel"><div class="signup-copy"><span class="launch-tag">Înscrie-te pentru lansare</span><h2>Dăm de veste<br><span class="orange">când lansăm.</span></h2><p>Lasă-ne adresa de e-mail și îți scriem când poți intra pe Valandala.</p><p class="signup-caption">În pregătire pentru iPhone și Android.</p></div><form class="signup-form" id="waitlist-form" aria-label="Înscriere pentru notificarea lansării"><label for="name">Prenume <span class="optional">(opțional)</span></label><input id="name" name="name" type="text" maxlength="80" autocomplete="given-name" placeholder="Prenumele tău"><label for="email">Adresa de e-mail</label><input id="email" name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" placeholder="nume@exemplu.ro" required><div class="honeypot" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div><label class="consent"><input id="consent" name="consent" type="checkbox" required><span>Sunt de acord să primesc un email de la Valandala despre lansarea aplicației.</span></label><button class="btn" id="signup-button" type="submit"><span id="signup-label">Anunță-mă la lansare</span><span class="arrow" aria-hidden="true">↗</span></button><p id="form-status" class="form-status" role="status" aria-live="polite" aria-atomic="true"></p><p class="form-note">Înscrierea e gratuită. Te poți retrage oricând.</p><details class="privacy"><summary>Cum folosim datele tale?</summary><p>Folosim adresa de e-mail și prenumele, dacă ni-l lași, ca să-ți confirmăm înscrierea și să-ți scriem la lansare. Păstrăm și acordul tău. Înscrierea nu creează un cont în aplicație. Datele nu sunt publice și nu le vindem. Pentru retragerea acordului sau ștergerea datelor, scrie-ne la <a href="mailto:info@valandala.ro">info@valandala.ro</a>.</p></details><noscript><p class="form-status error">Pentru înscriere, activează JavaScript în browser și reîncarcă pagina.</p></noscript></form></div></section>
+<section class="wrap faq"><div><p class="eyebrow">Bine de știut</p><h2>Înainte să te înscrii</h2></div><div class="faq-list"><details><summary>Când se lansează Valandala?</summary><p>Încă nu avem o dată de lansare. Dacă te înscrii aici, îți dăm de veste pe e-mail când aplicația e gata.</p></details><details><summary>Pot publica un anunț acum?</summary><p>Nu încă. Când lansăm, îți poți face cont, poți pune lucruri la vânzare și poți răsfoi anunțurile celorlalți.</p></details><details><summary>Trebuie să folosesc Dala Foto?</summary><p>Doar dacă vrei. Scrii anunțul tu sau lași Dala să-ți propună un text pornind de la poze. Tu alegi ce publici.</p></details><details><summary>Când se reînnoiește limita de licitații?</summary><p>În fiecare zi, la ora 05:00. Dacă ai statutul Elite, ai din nou până la 5 licitații gratuite pe care le poți porni.</p></details><details><summary>Înscrierea costă ceva?</summary><p>E gratuită. Îți confirmăm înscrierea pe e-mail și îți scriem din nou la lansare. Îți faci cont separat, dacă vrei să cumperi sau să vinzi.</p></details></div></section>
+</main><footer><div class="wrap"><div class="footer-row"><a class="brand" href="#"><span class="brand-symbol" aria-hidden="true"><img class="brand-logo-light" src="assets/valandala-logo-light.png" alt="" width="48" height="48"><img class="brand-logo-dark" src="assets/valandala-logo-dark.png" alt="" width="48" height="48"></span>Valandala</a><span class="footer-note">Dă mai departe ce nu mai porți. Descoperă ce-ți face cu ochiul.</span><div class="stores" aria-label="Aplicația nu este încă disponibilă"><span><svg class="store-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.05 12.54c.03 3.19 2.8 4.25 2.83 4.26-.02.08-.44 1.52-1.46 3.01-.88 1.29-1.79 2.58-3.23 2.61-1.42.03-1.88-.84-3.51-.84-1.62 0-2.13.81-3.48.87-1.39.05-2.45-1.4-3.34-2.68-1.82-2.63-3.21-7.44-1.34-10.69.93-1.61 2.59-2.63 4.39-2.66 1.37-.03 2.67.92 3.51.92.84 0 2.42-1.14 4.08-.97.69.03 2.63.28 3.88 2.11-.1.06-2.32 1.35-2.3 4.06M14.37 4.63c.74-.9 1.24-2.15 1.1-3.4-1.07.04-2.36.71-3.13 1.61-.69.8-1.29 2.08-1.13 3.31 1.2.09 2.42-.61 3.16-1.52"/></svg>App Store · în curând</span><span><svg class="store-icon" viewBox="0 0 24 26" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M2 1.5 14 13 2 24.5Z"/><path fill="#34A853" d="m2 1.5 15 8.6-3 2.9Z"/><path fill="#FBBC04" d="m17 10.1 4 2.3q1 .6 0 1.2l-4 2.3-3-2.9Z"/><path fill="#EA4335" d="m2 24.5 12-11.5 3 2.9Z"/></svg>Google Play · în curând</span></div></div><p class="copyright"><a href="mailto:info@valandala.ro">info@valandala.ro</a> · © <span id="year">2026</span> Valandala. Toate drepturile rezervate.</p></div></footer>
+<script>
+(function(){
+  const root=document.documentElement;
+  const themeButton=document.getElementById('theme-toggle');
+  function updateThemeLabel(){themeButton.setAttribute('aria-label',root.dataset.theme==='dark'?'Activează tema luminoasă':'Activează tema întunecată');themeButton.setAttribute('aria-pressed',String(root.dataset.theme==='dark'));}
+  themeButton.addEventListener('click',function(){root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('valandala-theme',root.dataset.theme);}catch(e){}updateThemeLabel();});
+  updateThemeLabel();document.getElementById('year').textContent=new Date().getFullYear();
+  const form=document.getElementById('waitlist-form'),button=document.getElementById('signup-button'),label=document.getElementById('signup-label'),status=document.getElementById('form-status');
+  let submitting=false;
+  form.addEventListener('submit',async function(event){
+    event.preventDefault();if(submitting||!form.reportValidity())return;
+    submitting=true;button.disabled=true;form.setAttribute('aria-busy','true');label.textContent='Se trimite…';status.textContent='';status.className='form-status';
+    const controller=new AbortController(),timeout=setTimeout(function(){controller.abort();},15000);
+    try{
+      const apiBase=document.querySelector('meta[name="api-base-url"]').content.replace(/\/$/,'');
+      const response=await fetch(apiBase+'/api/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},signal:controller.signal,body:JSON.stringify({name:form.elements.name.value.trim(),email:form.elements.email.value.trim(),consent:form.elements.consent.checked,website:form.elements.website.value})});
+      const data=await response.json().catch(function(){return null;});
+      if(!response.ok||!data||data.success!==true){
+        let message='Nu am putut salva înscrierea. Încearcă din nou.';
+        if(response.status===422)message='Verifică adresa de e-mail și bifează acordul pentru anunțul de lansare.';
+        if(data&&typeof data.detail==='string')message=data.detail;
+        throw new Error(message);
+      }
+      status.textContent=data.message;status.className='form-status success';form.reset();label.textContent='Ești pe listă';
+    }catch(error){status.textContent=error.name==='AbortError'?'Răspunsul întârzie. Încearcă din nou.':error.message==='Failed to fetch'?'Conexiunea nu a reușit. Verifică internetul și încearcă din nou.':error.message;status.className='form-status error';label.textContent='Încearcă din nou';}
+    finally{clearTimeout(timeout);submitting=false;button.disabled=false;form.removeAttribute('aria-busy');}
+  });
+})();
+</script>
+</body></html>
