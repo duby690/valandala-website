@@ -1,0 +1,13 @@
+.git
+.gitignore
+**/.env
+**/.env.*
+**/.venv
+**/__pycache__
+**/node_modules
+**/.DS_Store
+**/.pytest_cache
+.emergent
+memory
+tests
+test_reports
