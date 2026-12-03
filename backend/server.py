@@ -99,7 +99,7 @@ async def join_waitlist(signup: WaitlistSignup):
     if not signup.consent:
         raise HTTPException(422, "Bifează acordul ca să te putem anunța la lansare.")
     if signup.website:
-        return {"success": True, "message": WAITLIST_MESSAGE}
+        raise HTTPException(422, "Nu am putut salva înscrierea. Reîncarcă pagina și încearcă din nou.")
     email = str(signup.email).casefold()
     try:
         # A unique email index and upsert make retries/concurrent requests idempotent.

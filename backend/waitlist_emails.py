@@ -65,7 +65,25 @@ async def queue_confirmation(db, subscriber):
                 'Ne auzim la lansare,\nEchipa Valandala\n\n'
                 'Pentru întrebări sau retragerea acordului: info@valandala.ro',
     }
-    await queue_email(db, f"confirmation/{subscriber['id']}", payload)
+    key = f"confirmation/{subscriber['id']}"
+    await queue_email(db, key, payload)
+
+    # These responses confirm that Resend rejected the email before sending it.
+    await db.waitlist_email_outbox.update_one(
+        {
+            '_id': key,
+            'status': 'failed',
+            'last_error': {'$in': [
+                'RuntimeError: Resend HTTP 400',
+                'RuntimeError: Resend HTTP 401',
+                'RuntimeError: Resend HTTP 403',
+            ]},
+        },
+        {
+            '$set': {'status': 'pending', 'attempts': 0, 'next_attempt_at': datetime.now(timezone.utc)},
+            '$unset': {'last_error': '', 'lease_until': ''},
+        },
+    )
 
 
 def _csv_cell(value):
@@ -155,7 +173,11 @@ async def email_worker(db):
                         'next_attempt_at': now + timedelta(minutes=min(30, 2 ** job['attempts'])),
                         'last_error': type(exc).__name__ + (': ' + str(exc) if isinstance(exc, RuntimeError) else ''),
                     }})
-                    logger.warning('Waitlist email delivery failed: %s', type(exc).__name__)
+                    error = str(exc)
+                    if isinstance(exc, RuntimeError) and error.startswith('Resend HTTP '):
+                        logger.warning('Waitlist email delivery failed: %s', error)
+                    else:
+                        logger.warning('Waitlist email delivery failed: %s', type(exc).__name__)
         except asyncio.CancelledError:
             raise
         except Exception:
