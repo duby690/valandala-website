@@ -1,0 +1,11 @@
+**
+!Dockerfile
+!backend/
+!backend/requirements.production.txt
+!backend/server.py
+!backend/waitlist_emails.py
+!frontend/
+!frontend/public/
+!frontend/public/valandala-landing.html
+!frontend/public/assets/
+!frontend/public/assets/*.png

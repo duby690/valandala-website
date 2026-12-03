@@ -1,0 +1,36 @@
+services:
+  website:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    expose:
+      - "8001"
+    environment:
+      DB_NAME: valandala_website
+      MONGO_URL: mongodb://valandala_website:${SERVICE_PASSWORD_64_WEBSITEMONGO}@mongodb:27017/valandala_website?authSource=admin
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      EMAIL_FROM_NAME: ${EMAIL_FROM_NAME:-Valandala}
+      EMAIL_FROM_ADDRESS: ${EMAIL_FROM_ADDRESS:-notificari@valandala.ro}
+      WAITLIST_REPORT_EMAIL: ${WAITLIST_REPORT_EMAIL:-info@valandala.ro}
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    restart: unless-stopped
+
+  mongodb:
+    image: mongo:8.0
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: valandala_website
+      MONGO_INITDB_ROOT_PASSWORD: ${SERVICE_PASSWORD_64_WEBSITEMONGO}
+    volumes:
+      - waitlist-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--host", "mongodb", "--quiet", "--eval", "quit(db.adminCommand({ping: 1}).ok === 1 ? 0 : 1)"]
+      interval: 5s
+      timeout: 5s
+      start_period: 30s
+      retries: 12
+    restart: unless-stopped
+
+volumes:
+  waitlist-data:
