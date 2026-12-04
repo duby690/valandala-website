@@ -6,6 +6,7 @@ import os
 import asyncio
 from contextlib import suppress
 import logging
+from mimetypes import add_type
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict, EmailStr, StrictBool, field_validator
 from typing import List
@@ -131,6 +132,9 @@ async def join_waitlist(signup: WaitlistSignup):
 
 # Serve the landing page and waitlist API on the same origin.
 PUBLIC_DIR = ROOT_DIR.parent / "frontend" / "public"
+# The slim runtime image can lack system mappings for these asset formats.
+add_type("image/webp", ".webp")
+add_type("font/woff2", ".woff2")
 app.mount("/assets", StaticFiles(directory=PUBLIC_DIR / "assets"), name="presentation-assets")
 
 
